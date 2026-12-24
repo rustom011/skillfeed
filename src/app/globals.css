@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   SkillFeed Design System & Theme Variables
+   To add a custom theme later, duplicate the `.dark` block (e.g., `.theme-ocean`)
+   and override these CSS custom properties.
+   ============================================================================ */
+:root {
+  /* LinkedIn-inspired crisp Light Mode */
+  --bg: #f4f2ee;
+  --surface: #ffffff;
+  --surface-muted: #f8f9fb;
+  --surface-hover: #eef3f8;
+  --border: #dfe3e8;
+  --border-subtle: #ebeef2;
+
+  --text: #191919;
+  --text-secondary: #5e5e5e;
+  --text-muted: #78828d;
+
+  /* Primary Brand Accent (changeable in one place) */
+  --primary: #0a66c2;
+  --primary-hover: #004182;
+  --primary-soft: #e8f3ff;
+  --primary-foreground: #ffffff;
+
+  /* Semantic Status Colors */
+  --success: #057642;
+  --success-soft: #e6f4ec;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --danger: #cc1016;
+  --danger-soft: #fee2e2;
+  --streak: #ea580c;
+  --streak-soft: #fff1e6;
+
+  /* Heatmap green ramp (GitHub-style) */
+  --heat-0: #ebedf0;
+  --heat-1: #9be9a8;
+  --heat-2: #40c463;
+  --heat-3: #30a14e;
+  --heat-4: #216e39;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  --shadow-pop: 0 10px 30px rgba(15, 23, 42, 0.14);
+}
+
+.dark {
+  --bg: #0f1318;
+  --surface: #181e26;
+  --surface-muted: #1f2731;
+  --surface-hover: #242e3b;
+  --border: #2c3746;
+  --border-subtle: #232c38;
+
+  --text: #f1f5f9;
+  --text-secondary: #b4c0cf;
+  --text-muted: #8292a6;
+
+  --primary: #57a6ff;
+  --primary-hover: #7bb9ff;
+  --primary-soft: rgba(87, 166, 255, 0.14);
+  --primary-foreground: #0b1220;
+
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --streak: #fb923c;
+  --streak-soft: rgba(251, 146, 60, 0.15);
+
+  --heat-0: #222a35;
+  --heat-1: #0e4429;
+  --heat-2: #006d32;
+  --heat-3: #26a641;
+  --heat-4: #39d353;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-streak: var(--streak);
+  --color-streak-soft: var(--streak-soft);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth thin scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-muted) 35%, transparent);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-muted) 55%, transparent);
+}
+
+/* Subtle card surface helper */
+.sf-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  border-radius: 12px;
+}
+
+.sf-input {
+  width: 100%;
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.sf-input::placeholder {
+  color: var(--text-muted);
+}
+.sf-input:focus {
+  border-color: var(--primary);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Hide scrollbars cleanly for horizontal tab rows on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes sf-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sf-in {
+  animation: sf-slide-up 180ms ease-out;
+}
